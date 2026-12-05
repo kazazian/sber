@@ -392,9 +392,21 @@ export function App() {
             <div className="goal-progress"><span>{summary.remaining ? 'Осталось ' + money(summary.remaining) : 'Сумма цели собрана'}</span><span>Цель {money(goal.target)}</span></div>
             <div className="goal-future"><span>Будущий доход по вкладам</span><strong>+{money(summary.future, true)}</strong></div>
           </div>
-          {!summary.remaining && summary.active.length > 0 && <div className="notice"><strong>Когда будут доступны деньги</strong>
-            <ul>{[...summary.active].sort((a, b) => a.maturityDay - b.maturityDay).map(item => <li key={item.id}>{dateLabel(item.maturityDay)} · {money(item.principal + atMaturity(item))}</li>)}</ul>
-          </div>}
+          {!summary.remaining && summary.active.length > 0 && <details className="panel disclosure availability">
+            <summary className="availability-toggle">Когда будут доступны деньги</summary>
+            <div className="detail-content">
+              <p>В дату погашения сумма с процентами поступит в «Готово к цели».</p>
+              <ul className="availability-list" role="list">
+                {state.ready > 0 && <li><span>Доступно сейчас</span><strong>{money(state.ready)}</strong></li>}
+                {[...summary.active].sort((a, b) => a.maturityDay - b.maturityDay).map(deposit => (
+                  <li key={deposit.id}>
+                    <span>{dateLabel(deposit.maturityDay)}</span>
+                    <strong>{money(deposit.principal + atMaturity(deposit))}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>}
           <section className="section">
             <div className="section-toolbar">
               <button className="button primary" onClick={() => go('calculator')}>Добавить к цели</button>
