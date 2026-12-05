@@ -227,7 +227,7 @@ export function App() {
               <FieldError id="date-error" text={goalSubmitted ? dateError : ''}/>
             </div>
           </div>
-          {screen === 'edit' && hasLateDeposits && <p className="notice notice-caution" role="status">Некоторые вклады закончатся позже новой даты цели. Сроки вкладов сохранятся.</p>}
+        {screen === 'edit' && hasLateDeposits && <p className="notice notice-caution" role="status">Некоторые вклады закончатся позже новой даты цели. Сроки вкладов сохранятся.</p>}
           <button className="button primary">{screen === 'select' ? 'Рассчитать первый вклад' : 'Сохранить цель'}</button>
         </div>
         {screen === 'select' && <Aside/>}
