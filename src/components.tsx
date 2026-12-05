@@ -16,12 +16,9 @@ export function Aside() {
   return <aside className="intro" aria-label="О продукте">
     <div className="intro-copy">
       <h2>Вклад по частям</h2>
-      <p className="intro-description">Одна цель, несколько срочных вкладов.</p>
+      <p className="intro-description">Одна цель, несколько вкладов. У каждого своя ставка и дата погашения.</p>
     </div>
-    <div className="mechanics">
-      <div className="mechanics-item"><strong>У каждого вклада свои ставка и срок</strong></div>
-      <div className="mechanics-item"><strong>Вклад можно вернуть отдельно</strong></div>
-    </div>
+    <p className="intro-rule">Каждый вклад можно вернуть отдельно.</p>
     <details className="intro-demo"><WalkthroughToggle/><Walkthrough/></details>
   </aside>
 }

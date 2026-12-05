@@ -227,7 +227,7 @@ export function App() {
               <FieldError id="date-error" text={goalSubmitted ? dateError : ''}/>
             </div>
           </div>
-          {screen === 'edit' && hasLateDeposits && <p className="notice" role="status">Некоторые вклады закончатся позже новой даты цели. Сроки вкладов сохранятся.</p>}
+          {screen === 'edit' && hasLateDeposits && <p className="notice notice-caution" role="status">Некоторые вклады закончатся позже новой даты цели. Сроки вкладов сохранятся.</p>}
           <button className="button primary">{screen === 'select' ? 'Рассчитать первый вклад' : 'Сохранить цель'}</button>
         </div>
         {screen === 'select' && <Aside/>}
@@ -264,7 +264,7 @@ export function App() {
             <button type="button" className="button primary" onClick={() => openEdit('calculator')}>Изменить дату цели</button>
             <button type="button" className="button secondary" onClick={back}>Вернуться к цели</button>
           </> : <>
-            {offer && <div className="panel lime quote" aria-live="polite">
+            {offer && <div className="panel quote quote-highlight" aria-live="polite">
               <p className="fine">К возврату {dateLabel(offer.maturityDay)}</p>
               <strong className="big-amount">{money(offer.principal + offer.income, true)}</strong>
               <Rows items={[{ label: 'Доход за срок', value: '+' + money(offer.income, true) }, { label: 'Условная ставка', value: rateLabel(offer.annualRate) + ' годовых' }]}/>
@@ -301,7 +301,7 @@ export function App() {
     case 'confirm': {
       const data = checkout!.offer
       body = <div className="flow flow-columns">
-        <div className="panel lime quote"><p className="fine">На новый вклад</p><strong className="big-amount">{money(data.principal)}</strong>
+        <div className="panel quote quote-highlight"><p className="fine">На новый вклад</p><strong className="big-amount">{money(data.principal)}</strong>
           <p className="fine">{rateLabel(data.annualRate)} годовых · до {dateLabel(data.maturityDay)}</p></div>
         <div className="flow-column">
           <div className="panel"><Rows items={[
@@ -317,7 +317,7 @@ export function App() {
     case 'funded':
     case 'returned':
       body = chosen && <div className="flow flow-columns">
-        <div className="panel lime quote">
+        <div className="panel quote quote-highlight">
           <p className="fine">{screen === 'funded' ? 'Сумма вклада' : 'На демокарту'}</p>
           <strong className="big-amount">{money(screen === 'funded' ? chosen.principal : returned?.amount ?? 0)}</strong>
           <p>{screen === 'funded' ? 'Дата погашения — ' + dateLabel(chosen.maturityDay) : 'Проценты к выплате — ' + money(returned?.interest ?? 0, true)}</p>
@@ -334,7 +334,7 @@ export function App() {
       body = <div className="flow flow-columns">
         <div className="flow-column">
           <p className="lead">Прошло {daysLabel(preview.days)}</p>
-          <div className="panel lime quote"><p className="fine">Сегодня на демокарту</p><strong className="big-amount">{money(preview.refund, true)}</strong>
+          <div className="panel quote quote-highlight"><p className="fine">Сегодня на демокарту</p><strong className="big-amount">{money(preview.refund, true)}</strong>
             <Rows items={[{ label: 'Сумма вклада', value: money(deposit.principal) }, { label: 'Проценты по ' + rateLabel(deposit.contractSnapshot.earlyAnnualRate), value: money(preview.paid, true) }]}/>
           </div>
         </div>
@@ -343,7 +343,7 @@ export function App() {
             { label: 'За прошедшие дни по ' + rateLabel(deposit.annualRate), value: money(preview.original, true) },
             { label: 'За весь срок · к ' + dateLabel(deposit.maturityDay), value: money(preview.fullTerm, true) },
           ]}/></div>
-          <p className="notice">Возврат затронет только этот вклад.</p>
+          <p className="notice notice-caution">Возврат затронет только этот вклад.</p>
           <p className="fine">В демо вклад возвращается целиком. Частичный возврат — по условиям банка.</p>
           <p className="fine">{CALCULATION_NOTE}.</p>
           <button className="button primary" onClick={confirmReturn}>Вернуть эту часть</button>
@@ -452,11 +452,10 @@ export function App() {
   const step = !state.deposits.length ? steps[screen] : undefined
   const canGoBack = !['select', 'goal', 'funded', 'returned'].includes(screen)
   return <main className="app-shell">
-    <header className="app-header"><span className="desktop-product">Доля</span><span className="demo-tag">Учебный прототип</span></header>
+    <header className="app-header"><span className="product-name">Доля</span><span className="demo-tag">Учебный прототип</span></header>
     <div className="app-content">
       {warning && <p className="notice storage-notice" role="status">{warning === 'unavailable' ? 'Сохранение недоступно. После перезагрузки изменения могут пропасть.' : 'Сохранённые данные повреждены. Демо начато заново.'}</p>}
       {canGoBack && <button className="back-button" onClick={back}>Назад</button>}
-      {screen === 'select' && <p className="eyebrow mobile-product">Доля · Вклад по частям</p>}
       <div className="view-heading">
         {step && <div className="step"><div className="step-label"><strong>Шаг {step[0]} из 4</strong><span>{step[1]}</span></div><div className="step-track" aria-hidden="true">{[1, 2, 3, 4].map(number => <span key={number} className={number <= step[0] ? 'filled' : ''}/>)}</div></div>}
         <div className="view-title">
